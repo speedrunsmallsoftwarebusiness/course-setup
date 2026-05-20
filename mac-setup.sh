@@ -80,6 +80,38 @@ function run_step() {
   exit "$exit_code"
 }
 
+function run_interactive_step() {
+  local description="$1"
+  shift
+
+  echo ""
+  echo "▶ $description"
+  echo ""
+
+  "$@"
+  local exit_code=$?
+
+  if [[ $exit_code -eq 0 ]]; then
+    success "$description"
+    return 0
+  fi
+
+  echo ""
+  echo "❌ Setup failed"
+  echo ""
+  echo "Step that failed:"
+  echo "$description"
+  echo ""
+  echo "Command that failed:"
+  printf '%q ' "$@"
+  echo ""
+  echo ""
+  echo "The command above failed."
+
+  print_ai_help
+  exit "$exit_code"
+}
+
 function ensure_line_in_file() {
   local line="$1"
   local file="$2"
@@ -111,8 +143,12 @@ else
   echo "Homebrew may ask macOS to install Command Line Tools."
   echo "If you see a popup, click Install and wait for it to finish."
   echo ""
+  echo "Homebrew may also ask for your Mac login password."
+  echo "When typing your password, nothing will appear on screen. That is normal."
+  echo "Type your password and press Enter."
+  echo ""
 
-  run_step \
+  run_interactive_step \
     "Installing Homebrew" \
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
@@ -245,5 +281,5 @@ echo "- npm: $(npm --version)"
 echo "- TypeScript: $(tsc --version)"
 echo ""
 echo "Important:"
-echo "Please slose and reopen the Terminal app."
+echo "Close and reopen Terminal before using Node, npm, nvm, or TypeScript in future lessons."
 echo ""
