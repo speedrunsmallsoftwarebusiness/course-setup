@@ -75,10 +75,10 @@ function ensure_line_in_file() {
 
   # If the file exists and does not end with a newline, add one before appending.
   if [[ -s "$file" ]] && [[ -n "$(tail -c 1 "$file")" ]]; then
-    echo "" >> "$file"
+    echo "" >>"$file"
   fi
 
-  printf '%s\n' "$line" >> "$file"
+  printf '%s\n' "$line" >>"$file"
 }
 
 function activate_homebrew() {
@@ -184,6 +184,8 @@ success "Homebrew updated"
 
 install_brew_formula "Git" "git" "git --version"
 install_brew_formula "Codex CLI" "codex" "codex --version"
+install_brew_formula "tmux" "tmux" "tmux -V"
+install_brew_formula "Overmind" "overmind" "overmind --version"
 install_brew_cask "Postgres.app" "postgres-app" "/Applications/Postgres.app"
 install_brew_cask "DBeaver Community" "dbeaver-community" "/Applications/DBeaver.app"
 install_brew_formula "Go" "go" "go version"
